@@ -1,6 +1,35 @@
 <?php
 
 use App\Http\Controllers\MainController;
+use App\Http\Middleware\EndMiddleware;
+use App\Http\Middleware\StartMiddleware;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/test/{value}', [MainController::class, 'test']);
+// Route::get('/', [MainController::class, 'index'])->name('index');
+// Route::get('/about', [MainController::class, 'about'])->name('about');
+// Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+
+// Route::get('/', [MainController::class, 'index'])->name('index')->middleware([StartMiddleware::class]);
+// Route::get('/about', [MainController::class, 'about'])->name('about')->middleware([EndMiddleware::class, StartMiddleware::class]);
+// Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+
+// Route::middleware([StartMiddleware::class, EndMiddleware::class])->group(function(){
+//     Route::get('/', [MainController::class, 'index'])->name('index');
+//     Route::get('/about', [MainController::class, 'about'])->name('about')->withoutMiddleware([EndMiddleware::class]);
+//     Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+// });
+
+
+// ----------------------------------------
+// GLOBAL MIDDLEWARE at bootstrap/app.php
+// ----------------------------------------
+
+// Route::get('/', [MainController::class, 'index'])->name('index');
+// Route::get('/about', [MainController::class, 'about'])->name('about');
+// Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+
+Route::middleware(['run_after'])->group(function(){
+    Route::get('/', [MainController::class, 'index'])->name('index');
+    Route::get('/about', [MainController::class, 'about'])->name('about');
+    Route::get('/contact', [MainController::class, 'contact'])->name('contact');
+});
